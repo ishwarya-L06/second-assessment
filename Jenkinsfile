@@ -22,6 +22,16 @@ steps {
 echo ' Compiling class layers and verifying test logic stability...'
 bat 'mvn clean package'
 }
+
+  stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis'
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
+
 post {
 always {
 echo ' Publishing Unit Test trends to Jenkins Dashboard...'
